@@ -1,20 +1,34 @@
-require("dotenv").config();
-const app = require("./src/app");
-const { createServer } = require("http");
-const { initSocket } = require("./src/websocket/socketServer");
-const logger = require("./src/utils/logger");
-const connectDB = require("./src/config/dbConnect");
+import dotenv from "dotenv";
+import app from "./src/app.js";
+import { createServer } from "http";
+import { initSocket } from "./src/websocket/socketServer.js";
+import { logger } from "./src/utils/logger.js";
+import sequelize from "./src/config/database.js";
+
+dotenv.config();
 
 const PORT = process.env.PORT || 3000;
 
 (async () => {
-  await connectDB(); // ✅ DB FIRST
+  try {
+    // ✅ DB CONNECTION (Sequelize)
+    await sequelize.authenticate();
+    logger.info("✅ Database connected successfully");
 
-  const server = createServer(app);
-  initSocket(server);
+    // Optional (only if you want auto table sync)
+    // await sequelize.sync();
+    // logger.info("✅ Models synchronized");
 
-  server.listen(PORT, () => {
-    logger.info(`🚀 Server running on port ${PORT}`);
-    logger.info(`🌍 Environment: ${process.env.NODE_ENV}`);
-  });
+    const server = createServer(app);
+    initSocket(server);
+
+    server.listen(PORT, () => {
+      logger.info(`🚀 Server running on port ${PORT}`);
+      logger.info(`🌍 Environment: ${process.env.NODE_ENV}`);
+    });
+
+  } catch (error) {
+    logger.error("❌ Failed to start server", error);
+    process.exit(1);
+  }
 })();

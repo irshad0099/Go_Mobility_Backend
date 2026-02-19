@@ -1,7 +1,12 @@
 import { Server } from "socket.io";
-import * as authService from "../services/authService.js";
+import {
+   verifyToken,
+   generateToken,
+   verifyOTPAndLogin,
+   generateAndSendOTP
+} from "../Authentication/authService.js";
 import * as locationService from "../services/locationService.js";
-import logger from "../utils/logger.js";
+import {logger} from "../../src/utils/logger.js";
 import db from "../config/database.js";
 
 let io;
@@ -24,7 +29,7 @@ export const initSocket = (server) => {
         return next(new Error("Authentication error"));
       }
 
-      const decoded = authService.verifyToken(token);
+      const decoded = verifyToken(token);
 
       socket.userId = decoded.userId;
       socket.userRole = decoded.role;

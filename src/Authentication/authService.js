@@ -140,49 +140,49 @@ export const verifyToken = (token) => {
 /**
  * Register Driver
  */
-export const registerDriver = async (userId, driverData) => {
-  const client = await db.connect();
+// export const registerDriver = async (userId, driverData) => {
+//   const client = await db.connect();
 
-  try {
-    await client.query("BEGIN");
+//   try {
+//     await client.query("BEGIN");
 
-    const existingDriver = await client.query(
-      "SELECT * FROM drivers WHERE user_id = $1",
-      [userId]
-    );
+//     const existingDriver = await client.query(
+//       "SELECT * FROM drivers WHERE user_id = $1",
+//       [userId]
+//     );
 
-    if (existingDriver.rows.length > 0) {
-      throw new Error("Driver already registered");
-    }
+//     if (existingDriver.rows.length > 0) {
+//       throw new Error("Driver already registered");
+//     }
 
-    const driver = await client.query(
-      `INSERT INTO drivers 
-       (user_id, license_number, vehicle_type, vehicle_number, vehicle_model, vehicle_color) 
-       VALUES ($1, $2, $3, $4, $5, $6) 
-       RETURNING *`,
-      [
-        userId,
-        driverData.licenseNumber,
-        driverData.vehicleType,
-        driverData.vehicleNumber,
-        driverData.vehicleModel,
-        driverData.vehicleColor,
-      ]
-    );
+//     const driver = await client.query(
+//       `INSERT INTO drivers 
+//        (user_id, license_number, vehicle_type, vehicle_number, vehicle_model, vehicle_color) 
+//        VALUES ($1, $2, $3, $4, $5, $6) 
+//        RETURNING *`,
+//       [
+//         userId,
+//         driverData.licenseNumber,
+//         driverData.vehicleType,
+//         driverData.vehicleNumber,
+//         driverData.vehicleModel,
+//         driverData.vehicleColor,
+//       ]
+//     );
 
-    await client.query("UPDATE users SET role = $1 WHERE id = $2", [
-      "driver",
-      userId,
-    ]);
+//     await client.query("UPDATE users SET role = $1 WHERE id = $2", [
+//       "driver",
+//       userId,
+//     ]);
 
-    await client.query("COMMIT");
+//     await client.query("COMMIT");
 
-    return { success: true, driver: driver.rows[0] };
-  } catch (error) {
-    await client.query("ROLLBACK");
-    logger.error("Error registering driver:", error);
-    throw error;
-  } finally {
-    client.release();
-  }
-};
+//     return { success: true, driver: driver.rows[0] };
+//   } catch (error) {
+//     await client.query("ROLLBACK");
+//     logger.error("Error registering driver:", error);
+//     throw error;
+//   } finally {
+//     client.release();
+//   }
+// };

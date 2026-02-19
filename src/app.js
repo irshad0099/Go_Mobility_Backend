@@ -8,11 +8,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 
 // Import routes
 import authRoutes from "./Authentication/authRoutes.js";
-import rideRoutes from "./Rides/ridesRoutes.js";
-import subscriptionRoutes from "./Subscription/subscriptionsRoutes.js";
-import driverRoutes from "./Driver/driversRoutes.js";
-import paymentRoutes from "./Payment/paymentsRoutes.js";
-import adminRoutes from "./Admin/adminRoutes.js";
+
 
 const app = express();
 
@@ -54,11 +50,6 @@ app.get("/health", (req, res) => {
 
 // --- API Routes ---
 app.use("/api/auth", authRoutes);
-app.use("/api/rides", rideRoutes);
-app.use("/api/subscriptions", subscriptionRoutes);
-app.use("/api/drivers", driverRoutes);
-app.use("/api/payments", paymentRoutes);
-app.use("/api/admin", adminRoutes);
 
 // 404 handler
 app.use((req, res) => {

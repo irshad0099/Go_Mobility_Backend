@@ -3,7 +3,6 @@ import {
   verifyOTPAndLogin,
   generateToken,
   verifyToken,
-  registerDriver
 } from "./authService.js";
 import { validatePhoneNumber, validateOTP } from "../utils/validators.js";
 import db from "../config/database.js";
@@ -288,21 +287,21 @@ export const getProfile = async (req, res, next) => {
 /* ================================
    Register as Driver
 ================================ */
-export const registerDriver = async (req, res, next) => {
-  try {
-    const userId = req.user.userId;
-    const driverData = req.body;
+// export const registerDriver = async (req, res, next) => {
+//   try {
+//     const userId = req.user.userId;
+//     const driverData = req.body;
 
-    const result = await authService.registerDriver(userId, driverData);
+//     const result = await authService.registerDriver(userId, driverData);
 
-    res.status(201).json({
-      status: "success",
-      data: result,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
+//     res.status(201).json({
+//       status: "success",
+//       data: result,
+//     });
+//   } catch (error) {
+//     next(error);
+//   }
+// };
 
 /* ================================
    Logout
